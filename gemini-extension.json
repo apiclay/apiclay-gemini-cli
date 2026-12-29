@@ -35,7 +35,7 @@
       "headers": {
         "Authorization": "Bearer ${APICLAY_API_KEY}"
       },
-      "timeout": 30000,
+      "timeout": 120000,
       "description": "ApiClay hosted POST-only, stateless Streamable HTTP MCP server with 18 tools for API discovery, execution, URL extraction, Client Apps, monitors, websets, and API publishing."
     }
   },

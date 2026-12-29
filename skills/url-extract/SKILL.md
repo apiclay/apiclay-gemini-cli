@@ -20,8 +20,9 @@ URL extraction is billed per extracted URL (`X-ApiClay-Extract-Cost`) plus brows
 Send **`url`** (single page) OR **`urls`** (1-20 URLs returning one NDJSON line per URL) -- never both.
 - **Required proxy (choose one):**
   - Managed proxy: `proxy_type` (e.g. `"residential"`), `country` (e.g. `"US"`), `cap_bytes` (e.g. `2000000`)
-  - Buyer's own proxy: `hostname` (`"host:port"`), `username`, `password` (never commit credentials)
+  - Buyer's own proxy: `hostname` (`"host:port"`), `username`, `password` (never ask users to paste proxy passwords into chat or commit credentials; prefer an ApiClay managed proxy unless the user explicitly provides their own via env or secret store)
 - **Optional fields:** `format` (`json`, `markdown`, `text`, `links`, `semantic_tree`, `xhr_json`), `render` (`static`, `js`, `auto`), `selector` (CSS selector, <= 256 bytes).
+- For slow or multi-page extractions (since `apiclay/extract` does not accept `X-ApiClay-Async: true`), prefer `apiclay_webset_create` (`kind: "extract"`). For slow vendor routes on `apiclay_call_api`, pass header `X-ApiClay-Async: true` and poll (`GET`), cancel (`DELETE`), or approve Stage 2 (`POST .../approve`) at `/v1/api/apiclay/runs/<run_id>` (`vendor: "apiclay"`, `path: "runs/<run_id>"`).
 
 ## Advanced Options via `apiclay_call_api` (`vendor: "apiclay"`, `path: "extract"`)
 

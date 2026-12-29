@@ -85,7 +85,7 @@ Test the setup with `/apiclay:discover weather` or ask:
       "headers": {
         "Authorization": "Bearer ${APICLAY_API_KEY}"
       },
-      "timeout": 30000
+      "timeout": 120000
     }
   },
   "settings": [
