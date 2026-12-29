@@ -1,0 +1,9 @@
+description = "Manage ApiClay scheduled monitors, batch websets, read-only spec imports, and API listing creation via MCP."
+prompt = """
+Help the user with ApiClay monitors, batch websets, spec import, or API publishing for `{{args}}`.
+
+Tools and rules:
+- **Scheduled Monitors (50/account):** Inspect with `apiclay_monitor_list` (free). Before `apiclay_monitor_create` (`name`, `target`, `schedule` 300-604800s or `once_at`, `webhook: {url, secret}` 8-256 chars), `apiclay_monitor_update` (full update), or `apiclay_monitor_delete`, show exact inputs and wait for explicit user approval.
+- **Batch Websets (up to 10,000 rows, 100 cols, 20 active):** Inspect with `apiclay_webset_status` and `apiclay_webset_results` (`limit <= 500`, `export: jsonl|csv`) for free. Before `apiclay_webset_create` (billed per row, optional `max_cost_credits`, ~1 MB MCP body), confirm row count, target/extract proxy, and cost cap with the user.
+- **Import and Publish:** Parse cURL, Postman, OpenAPI, HAR, or recorder specs read-only with `apiclay_import_spec` (free; `live_url` refused). Before `apiclay_api_create` (emails owner), ALWAYS ask the user explicitly for `status` (`"public"` vs `"private"`) and `is_active` (`true` Publish vs `false` Save draft), strip any secrets from route `name`/`playground_path`, and wait for explicit confirmation.
+"""

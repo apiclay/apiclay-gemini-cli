@@ -1,0 +1,15 @@
+description = "Create, update, smoke-test, or wire an ApiClay Client App for vendor APIs using a public App ID with no embedded API key."
+prompt = """
+Guide the user through the ApiClay Client Apps workflow for `{{args}}` without embedding any secret `apiclay_*` API key in frontend or mobile code. Reference guide: https://apiclay.com/docs/apiclay-client-apps.md
+
+Important restriction: Client Apps support vendor API routes only. `apiclay/extract` cannot be added to a Client App (`ROUTE_NOT_ALLOWED_IN_APPS`).
+
+Steps:
+1. Call `apiclay_client_apps_list` (free) to inspect existing Client Apps and `apiclay_search_apis` / `apiclay_describe_api` (free) to verify exact `{vendor, method, path}` vendor routes.
+2. According to the user's request:
+   - Create one Client App per platform (`web`, `ios`, `android`) with `apiclay_client_app_create` and a fresh `request_id` (`^[A-Za-z0-9_-]{8,64}$`).
+   - Add `https://` `web_origins` or vendor routes with `apiclay_client_app_add`.
+   - Pause/resume, remove routes/origins, or update `local_calls_per_hour` (0-10000) / `spend_alert_credits_per_day` via `apiclay_client_app_update` (confirm before destructive edits).
+   - Smoke-test an allowed route with `apiclay_client_app_call` ONLY after showing the route and receiving explicit user approval (no custom headers).
+3. Provide the exact SDK `install`, `setup`, `start_code`, and `call_code` returned by ApiClay (`'use client'` in Next.js for `@apiclay/web`).
+"""

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "apiclay": {
+      "type": "http",
+      "url": "https://api.apiclay.com/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APICLAY_API_KEY}"
+      }
+    }
+  }
+}

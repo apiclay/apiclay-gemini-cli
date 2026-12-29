@@ -1,0 +1,50 @@
+{
+  "name": "apiclay",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI and Antigravity to 1,500+ REST APIs, URL extraction, Client Apps, scheduled monitors, websets, and API publishing via 18 ApiClay MCP tools.",
+  "author": {
+    "name": "ApiClay Team",
+    "email": "hello@apiclay.com",
+    "url": "https://apiclay.com"
+  },
+  "homepage": "https://apiclay.com/solutions/mcp-server",
+  "repository": "https://github.com/apiclay/apiclay-gemini-cli",
+  "license": "MIT",
+  "keywords": [
+    "apiclay",
+    "gemini-cli-extension",
+    "mcp-server",
+    "antigravity",
+    "api-marketplace",
+    "api-discovery",
+    "rest-api",
+    "api-connector",
+    "web-scraping",
+    "web-extraction",
+    "html-to-markdown",
+    "client-apps",
+    "scheduled-monitors",
+    "websets",
+    "api-publishing",
+    "developer-tools"
+  ],
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "apiclay": {
+      "httpUrl": "https://api.apiclay.com/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APICLAY_API_KEY}"
+      },
+      "timeout": 30000,
+      "description": "ApiClay hosted POST-only, stateless Streamable HTTP MCP server with 18 tools for API discovery, execution, URL extraction, Client Apps, monitors, websets, and API publishing."
+    }
+  },
+  "settings": [
+    {
+      "name": "ApiClay API Key",
+      "description": "Personal buyer API key from https://apiclay.com/dashboard/keys (stored securely in your system keychain).",
+      "envVar": "APICLAY_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

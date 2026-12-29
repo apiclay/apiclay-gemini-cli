@@ -1,0 +1,27 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files, credentials, and logs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.log
+
+# Python and packaging outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.zip

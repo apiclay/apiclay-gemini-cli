@@ -1,0 +1,10 @@
+description = "Prepare and run an approval-gated ApiClay URL extraction request using apiclay_extract_url (1 to 20 URLs) or advanced apiclay_call_api options."
+prompt = """
+Prepare an ApiClay URL extraction request for `{{args}}` using `apiclay_extract_url` (or `apiclay_call_api` with `vendor: "apiclay"`, `path: "extract"` only when advanced options like `page_json`, `browser_engine`, `wait_until`, `eval_js`, `intercept_url`, or custom `extract` rules are needed).
+
+Steps:
+1. Determine whether the request is a single `url` or a batch of 1-20 `urls` (NDJSON output; never pass both `url` and `urls`).
+2. Show the exact tool arguments, mandatory proxy configuration (`proxy_type: "residential"`, `country: "US"`, `cap_bytes: 2000000` or buyer proxy `hostname`/`username`/`password`), `format` / `render` / `selector`, and applicable fees (`X-ApiClay-Extract-Cost`, `X-ApiClay-Browser-Fee`, `X-ApiClay-Proxy-Fee`).
+3. Wait for explicit user approval before calling `apiclay_extract_url` (or `apiclay_call_api`).
+4. After approval, run the call once and report the status, extracted data (or truncation notice), and any per-URL errors. Note that `apiclay/extract` cannot be added to a Client App (`ROUTE_NOT_ALLOWED_IN_APPS`) and does not accept `X-ApiClay-Async: true`.
+"""
