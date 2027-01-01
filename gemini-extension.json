@@ -1,7 +1,7 @@
 {
   "name": "apiclay",
   "version": "1.0.0",
-  "description": "Connect Gemini CLI and Antigravity to 1,500+ REST APIs, URL extraction, Client Apps, scheduled monitors, websets, and API publishing via 18 ApiClay MCP tools.",
+  "description": "Connect Gemini CLI and Antigravity to REST APIs, URL extraction, Client Apps, scheduled monitors, websets, and API publishing via 18 ApiClay MCP tools.",
   "author": {
     "name": "ApiClay Team",
     "email": "hello@apiclay.com",

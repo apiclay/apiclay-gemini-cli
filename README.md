@@ -1,12 +1,12 @@
 # ApiClay Extension for Gemini CLI and Antigravity (MCP Server)
 
-Connect Gemini CLI and Antigravity to 1,500+ REST APIs, URL extraction, Client Apps, monitors, and websets via 18 ApiClay MCP tools.
+Connect Gemini CLI and Antigravity to REST APIs, URL extraction, Client Apps, monitors, and websets via 18 ApiClay MCP tools.
 
 ## Why Use ApiClay with Gemini CLI and Antigravity
 
 Terminal agents work best when they can inspect real API contracts and pull fresh external data without writing custom wrappers first. This extension connects Gemini directly to ApiClay's POST-only, stateless MCP server (`https://api.apiclay.com/v1/mcp`):
 
-- **One keychain API key for 1,500+ APIs:** Search public approved APIs and your private APIs, inspect endpoint parameters and pricing, and run synchronous or async live calls from the terminal.
+- **One keychain API key for every API:** Search public approved APIs and your private APIs, inspect endpoint parameters and pricing, and run synchronous or async live calls from the terminal.
 - **Automatic refunds on failed calls:** Billing uses vendor trial requests first, then your plan, then pay-as-you-go credits, and automatically refunds failed requests.
 - **Dedicated URL extraction and async execution:** Extract 1 to 20 URLs into Markdown, JSON, text, links, semantic trees, or intercepted XHR JSON with `apiclay_extract_url`, and run slow routes asynchronously with `X-ApiClay-Async: true`.
 - **Client Apps, scheduled monitors, batch websets, and API publishing:** Provision public `app_...` IDs for vendor APIs in web/mobile code, schedule webhook change monitors, run up to 10,000-row batch enrichments, and import/publish API listings.
@@ -14,7 +14,7 @@ Terminal agents work best when they can inspect real API contracts and pull fres
 ## Key Features
 
 - **Native Gemini CLI extension manifest:** [`gemini-extension.json`](gemini-extension.json) configures Streamable HTTP via `httpUrl`, loads [`GEMINI.md`](GEMINI.md) automatically via `contextFileName`, and prompts for `APICLAY_API_KEY` as a `sensitive: true` OS keychain setting.
-- **Antigravity-ready MCP config:** [`mcp.json`](mcp.json) provides a portable Streamable HTTP definition for `~/.gemini/config/mcp_config.json` or `agy plugin install`.
+- **Antigravity plugin files:** [`plugin.json`](plugin.json) and [`mcp_config.json`](mcp_config.json) let `agy plugin install` add the ApiClay server and the four skills. [`mcp.json`](mcp.json) is a portable Streamable HTTP definition for other MCP clients.
 - **Four custom TOML slash commands:** [`commands/apiclay/discover.toml`](commands/apiclay/discover.toml) (`/apiclay:discover`), [`commands/apiclay/extract.toml`](commands/apiclay/extract.toml) (`/apiclay:extract`), [`commands/apiclay/client-app.toml`](commands/apiclay/client-app.toml) (`/apiclay:client-app`), and [`commands/apiclay/automate.toml`](commands/apiclay/automate.toml) (`/apiclay:automate`).
 - **Playbook and four on-demand skills:** [`GEMINI.md`](GEMINI.md) plus [`skills/get-started/SKILL.md`](skills/get-started/SKILL.md), [`skills/client-apps/SKILL.md`](skills/client-apps/SKILL.md), [`skills/url-extract/SKILL.md`](skills/url-extract/SKILL.md), and [`skills/monitors-websets/SKILL.md`](skills/monitors-websets/SKILL.md) cover all 18 ApiClay MCP tools.
 
@@ -64,9 +64,11 @@ Install the extension directly:
 agy plugin install .
 ```
 
+Then open `/plugin` in Antigravity, turn on **ApiClay** if it is off, and when asked paste your buyer key from [ApiClay Dashboard -> API Keys](https://apiclay.com/dashboard/keys).
+
 Or merge `mcp.json` into `~/.gemini/config/mcp_config.json` with `APICLAY_API_KEY` exported in your environment, then verify the server with `/mcp`.
 
-Test the setup with `/apiclay:discover weather` or ask:
+Test the setup with `/apiclay:discover weather` in Gemini CLI, or ask in either tool:
 
 > "Use ApiClay to list up to three available APIs. Discovery only, do not execute any route."
 
@@ -149,7 +151,9 @@ Test the setup with `/apiclay:discover weather` or ask:
 ```text
 .
 ├── gemini-extension.json            # Gemini CLI extension manifest (httpUrl + keychain setting)
-├── mcp.json                         # Portable Streamable HTTP MCP config for Antigravity
+├── plugin.json                      # Antigravity plugin manifest
+├── mcp_config.json                  # Antigravity MCP server and API key prompt
+├── mcp.json                         # Portable Streamable HTTP MCP config
 ├── GEMINI.md                        # Context playbook covering all 18 ApiClay MCP tools
 ├── commands/apiclay/discover.toml   # /apiclay:discover custom slash command
 ├── commands/apiclay/extract.toml    # /apiclay:extract custom slash command

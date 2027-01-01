@@ -48,4 +48,4 @@ When building websites or mobile apps, **never** embed a secret `apiclay_*` key 
 1. Always call `apiclay_search_apis` and `apiclay_describe_api` before proposing a live API call.
 2. Before invoking any of the 8 billed or mutating tools (`apiclay_call_api`, `apiclay_extract_url`, `apiclay_client_app_call`, `apiclay_monitor_create`, `apiclay_monitor_update`, `apiclay_monitor_delete`, `apiclay_webset_create`, `apiclay_api_create`), show inputs, expected external effects, and published fees (`X-ApiClay-Browser-Fee`, `X-ApiClay-Proxy-Fee`, `X-ApiClay-Extract-Cost`, or per-row webset cost), then wait for explicit user approval.
 3. Honor discovery-only instructions strictly.
-4. Report actual HTTP status codes, truncation notices (256 KB text cap), and errors. Decline credit purchase requests and omit checkout links.
+4. Report actual HTTP status codes, truncation notices (256 KB text cap), and errors. Never buy credits or subscriptions. If credits are low, call `apiclay_client_apps_list` (free) and give the user its `add_credits_url` when it is there; share no other payment link.

@@ -114,6 +114,21 @@ class GeminiCliManifestTests(unittest.TestCase):
             "Bearer ${APICLAY_API_KEY}",
         )
 
+    def test_antigravity_plugin_files(self):
+        plugin = json.loads((PLUGIN_ROOT / "plugin.json").read_text("utf-8"))
+        extension = json.loads((PLUGIN_ROOT / "gemini-extension.json").read_text("utf-8"))
+        self.assertEqual(plugin["$schema"], "https://antigravity.google/schemas/v1/plugin.json")
+        self.assertRegex(plugin["name"], KEBAB_RE)
+        self.assertEqual(plugin["version"], extension["version"])
+        self.assertTrue((PLUGIN_ROOT / plugin["logo"]).is_file())
+        self.assertLessEqual(len(plugin["suggestedPrompts"]), 3)
+
+        config = json.loads((PLUGIN_ROOT / "mcp_config.json").read_text("utf-8"))
+        server = config["mcpServers"]["apiclay"]
+        self.assertEqual(server["serverUrl"], EXPECTED_MCP_URL)
+        self.assertEqual(server["headers"]["Authorization"], "Bearer ${APICLAY_API_KEY}")
+        self.assertEqual([v["name"] for v in server["variables"]], ["APICLAY_API_KEY"])
+
     def test_toml_slash_commands_valid_and_safe(self):
         commands_dir = PLUGIN_ROOT / "commands" / "apiclay"
         expected_cmds = ("discover.toml", "extract.toml", "client-app.toml", "automate.toml")

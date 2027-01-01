@@ -1,0 +1,37 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "apiclay",
+  "displayName": "ApiClay",
+  "version": "1.0.0",
+  "description": "Find and call REST APIs, extract web pages, and manage Client Apps, monitors, websets, and API listings with ApiClay.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Use ApiClay to list up to three available APIs. Discovery only, do not execute any route.",
+    "Find an ApiClay API for weather data and compare its routes and prices without calling it."
+  ],
+  "author": {
+    "name": "ApiClay Team",
+    "email": "hello@apiclay.com",
+    "url": "https://apiclay.com"
+  },
+  "homepage": "https://apiclay.com/solutions/mcp-server",
+  "repository": "https://github.com/apiclay/apiclay-gemini-cli",
+  "license": "MIT",
+  "keywords": [
+    "apiclay",
+    "mcp-server",
+    "antigravity",
+    "api-marketplace",
+    "api-discovery",
+    "rest-api",
+    "api-connector",
+    "web-scraping",
+    "web-extraction",
+    "html-to-markdown",
+    "client-apps",
+    "scheduled-monitors",
+    "websets",
+    "api-publishing",
+    "developer-tools"
+  ]
+}
